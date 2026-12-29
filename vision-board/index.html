@@ -103,7 +103,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cfb6ab;border-radius:12
  <section class="sheet" id="sStick" hidden><div class="top"><h2>ملصقات</h2><button class="alt" data-close>إغلاق</button></div><div class="stick" id="stk"></div></section>
  <section class="sheet" id="sFrame" hidden><div class="top"><h2>شكل الصورة</h2><button class="go" data-close>تم</button></div><div id="fOpt"></div>
   <h3>كتابة تحت الصورة (بولارويد)</h3><input type="text" id="cap" maxlength="40" aria-label="كتابة تحت الصورة"></section>
- <section class="sheet" id="sBoard" hidden><div class="top"><h2>شكل اللوحة</h2><button class="go" data-close>تم</button></div><div id="bOpt"></div><h3>ترتيب جاهز</h3><button class="alt" id="tmpl">إضافة أماكن صور فارغة وعبارات</button></section>
+ <section class="sheet" id="sBoard" hidden><div class="top"><h2>شكل اللوحة</h2><button class="go" data-close>تم</button></div><div id="bOpt"></div><h3>ترتيب جاهز</h3><button class="alt" id="tmpl">إضافة أماكن صور فارغة وعبارات</button><h3>البدء من جديد</h3><div class="chips"><button id="noslot">إزالة الأماكن الفارغة</button><button id="clear">تفريغ اللوحة كلها</button></div></section>
  <div class="dock" id="main">
   <button id="bPhoto"><svg class="i"><rect x="3" y="4" width="16" height="14" rx="2"/><circle cx="8" cy="9" r="1.500"/><path d="m4 17 5-5 3 3 3-3 4 4"/></svg>صور</button>
   <button id="bText"><svg class="i"><path d="M5 7V4h12v3M11 4v14M8 18h6"/></svg>كلمة</button>
@@ -533,7 +533,11 @@ $('bSave').onclick=async()=>{toast('جاري تجهيز الصورة',1);try{con
 let tt;function toast(m,stay){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);if(!stay)tt=setTimeout(()=>t.hidden=true,3200)}
 $('bPhoto').onclick=$('e1').onclick=()=>ask();$('bText').onclick=()=>cur==='sText'?close():textUI();
 $('bStick').onclick=()=>cur==='sStick'?close():open('sStick');$('bBoard').onclick=()=>{if(cur==='sBoard')return close();boardUI();open('sBoard')};
-$('tmpl').onclick=template;$('undo').onclick=undo;$('redo').onclick=redo;
+$('tmpl').onclick=template;
+const wipe=(f,m)=>{const ch=[...items.values()].filter(f).map(i=>({id:i.id,a:clean(i),b:null}));if(!ch.length)return toast('ما فيه شيء لإزالته');
+ const have=new Set([...tray.values()].map(v=>v.asset));ch.slice().forEach(({a})=>{if(a.asset&&!have.has(a.asset)){have.add(a.asset);ch.push(keep(a.asset,a.ar))}});
+ ch.forEach(c=>c.tray||drop(c.id));commit(ch);close();toast(m)};
+$('noslot').onclick=()=>wipe(i=>i.t==='photo'&&!full(i),'أُزيلت الأماكن الفارغة');$('clear').onclick=()=>wipe(()=>true,'رجعت الصور للجنب، وزر التراجع يعيد كل شيء');$('undo').onclick=undo;$('redo').onclick=redo;
 $('zin').onclick=()=>{zoom=Math.min(4,zoom*1.5);layout()};$('zout').onclick=()=>{zoom=zoom/1.5<1.05?1:zoom/1.5;layout()};
 
 /* ---------- start ---------- */
