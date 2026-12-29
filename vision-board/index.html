@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>لوحة أحلامي</title>
-<meta name="claude:search" content="Vision board (لوحة أحلام) as a realistic 3D room: a cork board in an oak frame with ivy, fairy lights and a satin bow, above a desk with a candle, coffee and pampas grass, in moving golden sunlight. It opens on the board alone; pinch to zoom anywhere, double tap for the tools, or switch to the whole room. Slide open the desk drawer, drag a photo onto the board and it clips on and sways; add your own photos, handwritten notes and 3D ornaments, move, resize and tilt them, switch to evening, undo, and save a picture. Cosy game look.">
+<meta name="claude:search" content="Vision board (لوحة أحلام) as a realistic 3D room: a cork board in an oak frame with ivy, fairy lights and a satin bow, above a desk with a candle, coffee and pampas grass, in moving golden sunlight. It opens on the board alone; pinch to zoom anywhere, double tap for the tools, or switch to the whole room. Arabic and English. Slide open the desk drawer, drag a photo onto the board and it clips on and sways; add your own photos, handwritten notes and 3D ornaments, move, resize and tilt them, switch to evening, undo, and save a picture. Cosy game look.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=El+Messiri:wght@500;700&family=Pinyon+Script&family=Special+Elite&display=swap">
 <style>
@@ -25,6 +25,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #head>div:first-child{margin-inline-end:auto;align-items:center;gap:10px;padding-inline:16px;height:44px}
 h1{font-weight:700;font-size:19px;line-height:1.2;margin:0;white-space:nowrap}
 #head button{width:44px;display:grid;place-items:center;border-radius:22px}
+#lang{font-weight:700;font-size:16px;color:var(--rose)}html[lang=ar] .le,html[lang=en] .la{display:none}
 #state{font-size:13px;color:var(--soft);white-space:nowrap}
 #foot{position:absolute;inset:auto 0 0;padding:0 max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;justify-items:center;gap:8px;transition:opacity .35s,transform .45s;pointer-events:none}
 #foot>*{pointer-events:auto}
@@ -61,7 +62,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cdb29c;border-radius:14
 #grip{position:absolute;left:0;top:0;width:44px;height:44px;min-height:0;padding:0;touch-action:none;display:grid;place-items:center;cursor:nwse-resize}
 #grip::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--rose);box-shadow:0 2px 6px #0006}
 #grip svg{position:relative;width:16px;height:16px;color:#fff;stroke-width:2.4}
-#toast,.hint{position:absolute;left:50%;transform:translateX(-50%);border-radius:22px;padding:9px 18px;width:max-content;max-width:90vw;text-align:center}
+#toast,.hint{line-height:1.4;position:absolute;left:50%;transform:translateX(-50%);border-radius:22px;padding:9px 18px;width:max-content;max-width:90vw;text-align:center}
 #toast{z-index:9;top:calc(64px + env(safe-area-inset-top));background:#4a342af2;color:#fff8ee;font-size:15px}
 .hint{bottom:calc(24px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 6px 22px #4a240040;pointer-events:none;animation:in .8s both}
 #hintB{top:calc(66px + env(safe-area-inset-top));bottom:auto}
@@ -71,7 +72,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cdb29c;border-radius:14
 #load.gone{opacity:0;pointer-events:none}
 #load b{font-size:clamp(34px,8vw,54px);line-height:1.1;font-weight:700}
 #load i{display:block;width:210px;height:5px;border-radius:3px;background:#fff8;overflow:hidden}#bar{display:block;height:100%;width:8%;background:var(--rose);border-radius:3px;transition:width .5s}#load.bad i{display:none}
-@media(max-width:600px){#shut{display:none}#dbar{flex-wrap:nowrap}#dbar button{padding:4px 9px}#dn{padding:0 4px;font-size:14px}#state{display:none}#state.warn{display:block;white-space:normal;font-size:13px;line-height:1.2}#head h1{font-size:17px}#head>div:first-child{padding-inline:12px}#head button{width:40px}#main{width:100%;justify-content:stretch}#main button{flex:1 1 0;min-width:0;padding-inline:0;font-size:13px}.sheet{max-height:42vh}}
+@media(max-width:600px){#head #zin,#head #zout{display:none}#shut{display:none}#dbar{flex-wrap:nowrap}#dbar button{padding:4px 9px}#dn{padding:0 4px;font-size:14px}#state{display:none}#state.warn{display:block;white-space:normal;font-size:13px;line-height:1.2}#head h1{font-size:17px}#head>div:first-child{padding-inline:12px}#head button{width:40px}#main{width:100%;justify-content:stretch}#main button{flex:1 1 0;min-width:0;padding-inline:0;font-size:13px}.sheet{max-height:42vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -81,6 +82,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cdb29c;border-radius:14
 <div id="list" aria-label="محتويات اللوحة"></div>
 <button id="grip" hidden aria-label="سحب لتغيير الحجم والميل"><svg class="i" viewBox="0 0 22 22"><path d="M4 4l14 14M4 10V4h6M18 12v6h-6"/></svg></button>
 <header id="head"><div><h1>لوحة أحلامي</h1><span id="state" role="status"></span></div><div>
+ <button id="lang" aria-label="العربية / English" title="العربية / English"><span class="la" lang="en">EN</span><span class="le" lang="ar">ع</span></button>
  <button id="undo" aria-label="تراجع" title="تراجع"><svg class="i"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg></button>
  <button id="redo" aria-label="إعادة" title="إعادة"><svg class="i"><path d="m14 5 4 4-4 4M18 9H8a5 5 0 0 0 0 10h5"/></svg></button>
  <button id="zout" aria-label="تصغير العرض" title="تصغير"><svg class="i"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7.500 10h5"/></svg></button>
@@ -107,6 +109,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cdb29c;border-radius:14
  <input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="file1" accept="image/*" hidden>
 </footer>
 <div id="toast" role="status" hidden></div>
+<script src="room/lang.js"></script>
 <script src="room/three.min.js"></script>
 <script src="room/scene.js"></script>
 <script src="room/app.js"></script>
