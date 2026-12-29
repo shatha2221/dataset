@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>لوحة أحلامي</title>
-<meta name="claude:search" content="Vision board (لوحة أحلام / لوحة رؤية): a wood-framed cork board with ivy leaves on top, hung on a cream wall. A wooden drawer under the board slides open with pictures scattered inside: pick one, drop it on the board and it gets a white border and a clip, swinging as it lands; add your own photos, words and stickers, then drag, resize, rotate, pin or tape them. Includes 16 illustrated pictures, a ready collage layout, undo, board styles and saving the board as an image. A digital mood board or pinboard.">
+<meta name="claude:search" content="Vision board (لوحة أحلام / لوحة رؤية): a wood-framed cork board with ivy leaves on top, hung on a cream wall. The page opens as the board alone; a double tap shows the tools and a drawer, another hides them. A wooden drawer under the board slides open with pictures scattered inside: pick one, drop it on the board and it gets a white border and a clip, swinging as it lands; add your own photos, words and stickers, then drag, resize, rotate, pin or tape them. Includes 16 illustrated pictures, a ready collage layout, undo, board styles and saving the board as an image. A digital mood board or pinboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Baloo+Bhaijaan+2:wght@400;500;600;700&family=El+Messiri:wght@600&family=Gaegu:wght@700&family=Lalezar&family=Marhey:wght@500&family=Playfair+Display:wght@500&family=Rokkitt:wght@700&family=Shrikhand&display=swap">
 <style>
@@ -22,7 +22,8 @@ h1{font-family:Marhey,"Baloo Bhaijaan 2",sans-serif;font-weight:500;font-size:cl
 header button{width:44px;display:grid;place-items:center;border-radius:12px}
 @media(hover:hover){header button:hover:enabled,.dock button:hover:enabled{background:#0000000d}}
 #state{font-size:13px;color:var(--soft);white-space:nowrap}
-#stage{flex:1;overflow:auto;display:flex;overscroll-behavior:contain}
+.clean header,.clean #drawer,.clean footer,.clean #sel{display:none}.clean .it{cursor:default;touch-action:manipulation}.soft header,.soft #drawer,.soft footer{pointer-events:none}
+#stage{touch-action:manipulation;flex:1;overflow:auto;display:flex;overscroll-behavior:contain}
 #mid{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 #drawer{flex:none;position:relative;z-index:2;--h:0px;margin-top:0}
 #in{position:absolute;left:0;right:0;bottom:100%;height:var(--h);overflow:hidden;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.3,.9,.3,1),visibility 0s .5s;background:#f7dfe0 radial-gradient(circle,#fff 2.500px,#0000 3px) 0 0/26px 26px;border:solid #a97747;border-width:9px 12px 0;touch-action:none}
@@ -91,16 +92,17 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cfb6ab;border-radius:12
 @media(max-width:560px){.sheet{max-height:44vh}#state{display:none}#state.warn{display:block;position:absolute;top:54px;inset-inline-start:16px}header{gap:0}.dock button{min-width:62px}#main{gap:2px;padding-inline:6px}#main button{flex:1 1 0;min-width:0;padding-inline:0;font-size:13px;white-space:nowrap}}
 </style>
 </head>
-<body>
+<body class="clean">
 <header>
  <h1>لوحة أحلامي</h1>
  <span id="state" role="status"></span>
+ <button id="hide" aria-label="إظهار اللوحة فقط" title="اللوحة فقط"><svg class="i"><path d="M4 9V4h5M13 4h5v5M18 13v5h-5M9 18H4v-5"/></svg></button>
  <button id="undo" aria-label="تراجع" title="تراجع"><svg class="i"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg></button>
  <button id="redo" aria-label="إعادة" title="إعادة"><svg class="i"><path d="m14 5 4 4-4 4M18 9H8a5 5 0 0 0 0 10h5"/></svg></button>
  <button id="zout" aria-label="تصغير العرض" title="تصغير"><svg class="i"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7.500 10h5"/></svg></button>
  <button id="zin" aria-label="تكبير العرض" title="تكبير"><svg class="i"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7.500 10h5M10 7.500v5"/></svg></button>
 </header>
-<div id="mid"><main id="stage"><div id="scene">
+<div id="mid"><main id="stage" tabindex="0" aria-label="لوحة أحلامي، نقرتان أو زر الإدخال لإظهار الأدوات وإخفائها"><div id="scene">
  <canvas id="back"></canvas>
  <div id="items"></div>
  <div id="ivy" aria-hidden="true"></div>
@@ -117,7 +119,7 @@ textarea,input[type=text]{width:100%;border:1.5px solid #cfb6ab;border-radius:12
  <section class="sheet" id="sStick" hidden><div class="top"><h2>ملصقات</h2><button class="alt" data-close>إغلاق</button></div><div class="stick" id="stk"></div></section>
  <section class="sheet" id="sFrame" hidden><div class="top"><h2>شكل الصورة</h2><button class="go" data-close>تم</button></div><div id="fOpt"></div>
   <h3>كتابة تحت الصورة (بولارويد)</h3><input type="text" id="cap" maxlength="40" aria-label="كتابة تحت الصورة"></section>
- <section class="sheet" id="sBoard" hidden><div class="top"><h2>شكل اللوحة</h2><button class="go" data-close>تم</button></div><div id="bOpt"></div><h3>ترتيب جاهز</h3><button class="alt" id="tmpl">إضافة أماكن صور فارغة وعبارات</button><h3>البدء من جديد</h3><div class="chips"><button id="noslot">إزالة الأماكن الفارغة</button><button id="clear">تفريغ اللوحة كلها</button></div></section>
+ <section class="sheet" id="sBoard" hidden><div class="top"><h2>شكل اللوحة</h2><claude-share></claude-share><button class="go" data-close>تم</button></div><div id="bOpt"></div><h3>ترتيب جاهز</h3><button class="alt" id="tmpl">إضافة أماكن صور فارغة وعبارات</button><h3>البدء من جديد</h3><div class="chips"><button id="noslot">إزالة الأماكن الفارغة</button><button id="clear">تفريغ اللوحة كلها</button></div></section>
  <div class="dock" id="main">
   <button id="bPhoto"><svg class="i"><rect x="3" y="4" width="16" height="14" rx="2"/><circle cx="8" cy="9" r="1.500"/><path d="m4 17 5-5 3 3 3-3 4 4"/></svg>صور</button>
   <button id="bText"><svg class="i"><path d="M5 7V4h12v3M11 4v14M8 18h6"/></svg>كلمة</button>
@@ -303,7 +305,7 @@ function pins(x,i,w,h){
  if(n==='clip'){x.save();x.translate(w/2,0);x.scale(1.4,1.4);x.fillStyle='#2a100033';x.fillRect(-20,-6,46,30);x.strokeStyle='#c98a97';x.lineWidth=4;x.beginPath();x.arc(-9,-16,8,2.6,TAU+.6);x.moveTo(17,-16);x.arc(9,-16,8,2.6,TAU+.6);x.stroke();const g=x.createLinearGradient(0,-12,0,20);g.addColorStop(0,'#f6c6d0');g.addColorStop(1,'#dd8b9f');x.fillStyle=g;x.beginPath();x.moveTo(-17,-12);x.lineTo(17,-12);x.lineTo(24,19);x.lineTo(-24,19);x.closePath();x.fill();x.restore()}}
 
 /* ---------- on-screen items ---------- */
-const items=new Map(),els=new Map();let sc=1,zoom=1,sel=null,ready=false;
+const items=new Map(),els=new Map();let sc=1,zoom=1,sel=null,ready=false,clean0=true;
 function place(i){const e=els.get(i.id);if(!e)return;const g=geo(),z=size(i),w=z.w*sc,h=z.h*sc;
  e.style.width=w+'px';e.style.height=h+'px';e.style.zIndex=i.z||0;
  e.style.transform=`translate(${i.x*g.sw*sc-w/2}px,${i.y*g.sh*sc-h/2}px) rotate(${i.r||0}rad)`;
@@ -333,7 +335,7 @@ const empt=()=>$('face').classList.toggle('nudge',ready&&!items.size&&!opened);
 
 /* ---------- saving ---------- */
 let db=null,assets=null,dl=null;const pend=new Map(),busy=new Set(),timers=new Map();let bootSnap=false;
-const state=(t,warn)=>{$('state').textContent=t;$('state').classList.toggle('warn',!!warn)};
+const state=(t,warn)=>{if(warn&&clean0)toast(t);$('state').textContent=t;$('state').classList.toggle('warn',!!warn)};
 const clean=i=>JSON.parse(JSON.stringify(i));
 async function flush(key){ /* one write at a time per document, always the latest value */
  if(busy.has(key)||!pend.has(key))return;busy.add(key);const v=pend.get(key);pend.delete(key);
@@ -366,7 +368,7 @@ async function shrink(f){
   let alpha=false;if(png){const d=x.getImageData(0,0,c.width,c.height).data;for(let q=3;q<d.length;q+=404)if(d[q]<250){alpha=true;break}}
   const b=await new Promise(r=>c.toBlob(r,alpha?'image/png':'image/jpeg',.86));if(!b)throw 0;return{b,ar:c.width/c.height}}finally{URL.revokeObjectURL(u)}}
 async function photos(files,target){
- files=[...files].filter(f=>!f.type||f.type.startsWith('image/'));if(!files.length)return;
+ files=[...files].filter(f=>!f.type||f.type.startsWith('image/'));if(!files.length)return;setClean(false);
  if(!ready)return toast('اللوحة لم تفتح بعد');
  const slots=target?[target]:[];let bad=0,why='';const ch=[];
  for(let n=0;n<files.length;n++){toast(`جاري إضافة الصور ${n+1} من ${files.length}`,1);
@@ -384,7 +386,7 @@ function tick(t){const d=Math.min(.032,(t-swT)/1000);swT=t;sw.forEach((q,el)=>{q
 const leafAt=e=>{const [x,y]=e.style.transformOrigin.split(' ').map(parseFloat),b=$('scene').getBoundingClientRect();return[b.left+x*sc,b.top+y*sc]};
 function rustle(x,y,n=5){if(RM)return;[...document.querySelectorAll('#ivy .leaf')].map(e=>{const[p,q]=leafAt(e);return[e,Math.hypot(p-x,q-y)]}).sort((a,b)=>a[1]-b[1]).slice(0,n).forEach(([e],k)=>e.animate([{transform:'rotate(0)'},{transform:'rotate(-14deg)'},{transform:'rotate(11deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:700,delay:k*45,easing:'ease-in-out'}))}
 function leafFall(x,y){if(RM)return;const e=document.createElement('div');e.className='fx';const w=Math.max(14,46*sc);e.innerHTML=`<svg width="${w}" height="${w}" viewBox="-66 -6 132 112" style="display:block"><path d="${LEAF}" fill="#7b9a4c"/><path d="M0 4V92M0 24L-50 29M0 24L50 29" stroke="#cfdc9d" stroke-width="3"/></svg>`;document.body.append(e);
- const h=$('drawer').getBoundingClientRect().top-y+20,d=Math.random()<.5?-1:1,K=[];for(let i=0;i<=8;i++){const t=i/8;K.push({transform:`translate(${x-w/2+d*(Math.sin(t*9)*26+t*30)}px,${y+h*t}px) rotate(${d*(t*150+Math.sin(t*9)*40)}deg)`,opacity:t>.85?0:1})}
+ const h=(clean0?innerHeight:$('drawer').getBoundingClientRect().top)-y+20,d=Math.random()<.5?-1:1,K=[];for(let i=0;i<=8;i++){const t=i/8;K.push({transform:`translate(${x-w/2+d*(Math.sin(t*9)*26+t*30)}px,${y+h*t}px) rotate(${d*(t*150+Math.sin(t*9)*40)}deg)`,opacity:t>.85?0:1})}
  e.animate(K,{duration:2600+h*3}).onfinish=()=>e.remove()}
 setInterval(()=>{if(document.hidden||g0||h0||!ready)return;const L=document.querySelectorAll('#ivy .leaf');if(L.length){const e=L[Math.random()*L.length|0];rustle(...leafAt(e),3);leafFall(...leafAt(e))}},14000);
 /* a copy of a board item that flies off: down to the floor, or into the drawer */
@@ -421,9 +423,20 @@ function sides(mix){ /* fills the drawer; mix=true throws everything to a new pl
   if((born||mix)&&!RM){e.offsetWidth;e.style.transitionDelay=n*22+'ms,0ms';setTimeout(()=>e.style.transitionDelay='',n*22+600)}setTh(e,q)})}
 function fitDrawer(){const f=$('mid'),avail=f.clientHeight-62,g=geo();inH=opened?Math.round(clamp(avail-f.clientWidth*g.sh/g.sw,Math.min(196,avail*.5),avail*.56)):0;st0.style.marginBottom=inH+'px';if(opened)$('drawer').style.setProperty('--h',inH+'px')}
 const st0=$('stage');
-function setOpen(on){if(on===opened||!ready)return;if(on)close();const s=$('scene'),a=s.getBoundingClientRect();opened=on;fitDrawer();layout();const b=s.getBoundingClientRect();
+function flip(f){const s=$('scene'),a=s.getBoundingClientRect();f();const b=s.getBoundingClientRect();
+ if(!RM)s.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:520,easing:'cubic-bezier(.25,1.1,.4,1)'})}
+/* the board alone, or the board with its tools */
+let flipped=0;
+function setClean(on){if(on===clean0)return;if(on){pick(null);close();setOpen(false);zoom=1;$('toast').hidden=true}clean0=on;flipped=Date.now();
+ flip(()=>{document.body.classList.toggle('clean',on);fitDrawer();layout()});
+ document.body.classList.add('soft');setTimeout(()=>document.body.classList.remove('soft'),350);
+ if(!RM){if(!on)[['header',-70],['#drawer',140],['footer',140]].forEach(([q,y])=>document.querySelector(q).animate([{transform:`translateY(${y}px)`},{transform:'none'}],{duration:460,easing:'cubic-bezier(.25,1.15,.4,1)'}));items.forEach((i,id)=>swing(els.get(id)?.firstChild,on?-45:45))}
+ empt()}
+let tap0=null;const twice=e=>{const t=e.timeStamp,o=tap0;tap0={t,x:e.clientX,y:e.clientY};if(o&&t-o.t<380&&Math.hypot(o.x-e.clientX,o.y-e.clientY)<44){tap0=null;setTimeout(()=>setClean(!clean0),40)}};
+$('hide').onclick=()=>setClean(true);
+function setOpen(on){if(on===opened||!ready)return;if(on){setClean(false);close()}opened=on;flip(()=>{fitDrawer();layout()});
  $('drawer').classList.toggle('open',on);$('knob').setAttribute('aria-expanded',on);$('kl').textContent=on?'اقفل الدرج':'افتح الدرج';$('shuf').style.visibility=on?'':'hidden';empt();
- if(!RM){s.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:520,easing:'cubic-bezier(.25,1.1,.4,1)'});items.forEach((i,id)=>swing(els.get(id)?.firstChild,on?55:-55))}
+ if(!RM){items.forEach((i,id)=>swing(els.get(id)?.firstChild,on?55:-55))}
  if(on){ths.forEach(e=>e.remove());ths.clear();pos.clear();sides()}}
 $('shuf').style.visibility='hidden';
 $('shuf').onclick=()=>sides(true);$('pn').onclick=()=>{page++;pos.clear();sides()};$('pp').onclick=()=>{page--;pos.clear();sides()};$('plus').onclick=()=>ask();
@@ -505,6 +518,7 @@ const snap=r=>{r=Math.atan2(Math.sin(r),Math.cos(r));const q=Math.round(r/(Math.
 const lim=w=>clamp(w,45,1100);
 const st=$('stage');
 st.addEventListener('pointerdown',e=>{
+ if(clean0){if(!e.button)g0={mode:'view',x:e.clientX,y:e.clientY,id:e.target.closest('.it')?.dataset.id};return}
  if(e.button||!ready)return;const grip=e.target.closest('#grip'),el=e.target.closest('.it');
  if(!grip&&!el&&!(g0&&g0.mode==='move')){if(e.pointerType!=='touch'){g0={mode:'pan',x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop}}else g0={mode:'tap'};return}
  if(g0?.mode==='grip')return;
@@ -523,8 +537,9 @@ addEventListener('pointermove',e=>{
 const poke=e=>{const L=[...document.querySelectorAll('#ivy .leaf')].map(leafAt).map(([x,y])=>Math.hypot(x-e.clientX,y-e.clientY));if(Math.min(...L,999)<Math.max(26,60*sc)){rustle(e.clientX,e.clientY,7);leafFall(e.clientX,e.clientY)}};
 let raf=0;const fast=i=>{place(i);cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>items.has(i.id)&&paint(i))};
 const up=e=>{
- if(g0?.mode==='pan'){if(!g0.moved){pick(null);poke(e)}g0=null;return}
- if(g0?.mode==='tap'){if(e.type==='pointerup'){pick(null);poke(e)}g0=null;return}
+ if(g0?.mode==='view'){const q=g0;g0=null;if(e.type==='pointerup'&&Math.hypot(e.clientX-q.x,e.clientY-q.y)<14){q.id?swing(els.get(q.id)?.firstChild,130):poke(e);twice(e)}return}
+ if(g0?.mode==='pan'){if(!g0.moved){pick(null);poke(e);twice(e)}g0=null;return}
+ if(g0?.mode==='tap'){if(e.type==='pointerup'){pick(null);poke(e);twice(e)}g0=null;return}
  if(!pt.delete(e.pointerId)||!g0)return;
  if(pt.size){g0.m=mid();g0.b=clean(items.get(g0.id));return}
  const i=items.get(g0.id),q=g0;g0=null;els.get(q.id)?.classList.remove('drag');st.classList.remove('busy');if(!i)return;
@@ -533,12 +548,12 @@ const up=e=>{
  if(q.mode==='move'&&full(i)&&e.type==='pointerup'&&overDrawer(e))return back(i,q.a);
  paint(i);commit([{id:i.id,a:q.a,b:clean(i)}])};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
-st.addEventListener('dblclick',e=>{const i=items.get(e.target.closest('.it')?.dataset.id);if(i?.t==='text')textUI(i);else if(i?.t==='photo'&&full(i)){pick(i.id);act('frame')}});
+st.addEventListener('dblclick',e=>{if(clean0||Date.now()-flipped<600)return;const i=items.get(e.target.closest('.it')?.dataset.id);if(i?.t==='text')textUI(i);else if(i?.t==='photo'&&full(i)){pick(i.id);act('frame')}});
 addEventListener('keydown',e=>{
  if(/TEXTAREA|INPUT/.test(e.target.tagName)){if(e.key==='Escape')close();return}
- const k=e.code;if((e.ctrlKey||e.metaKey)&&k==='KeyZ'){e.preventDefault();e.shiftKey?redo():undo();return}if((e.ctrlKey||e.metaKey)&&k==='KeyY'){e.preventDefault();redo();return}
+ const k=e.code;if(clean0){if(k==='Enter'||k==='Space'){e.preventDefault();setClean(false)}return}if((e.ctrlKey||e.metaKey)&&k==='KeyZ'){e.preventDefault();e.shiftKey?redo():undo();return}if((e.ctrlKey||e.metaKey)&&k==='KeyY'){e.preventDefault();redo();return}
  const f=e.target.closest?.('.it');if(f&&(k==='Enter'||k==='Space')){e.preventDefault();const i=items.get(f.dataset.id);pick(i.id);if(i.t==='photo'&&!full(i))ask(i);return}
- if(k==='Escape')return cur?close():pick(null);const i=items.get(sel);if(!i)return;
+ if(k==='Escape')return cur?close():sel?pick(null):setClean(true);const i=items.get(sel);if(!i)return;
  if(k==='Delete'||k==='Backspace'){e.preventDefault();return act('del')}
  if(e.ctrlKey||e.metaKey)return;const s=e.shiftKey?.02:.005,D={ArrowLeft:['x',-s],ArrowRight:['x',s],ArrowUp:['y',-s],ArrowDown:['y',s]}[k];
  if(D){e.preventDefault();edit(i,i=>i[D[0]]=clamp(i[D[0]]+D[1],.02,.98))}
@@ -546,7 +561,7 @@ addEventListener('keydown',e=>{
  if(k==='BracketLeft'||k==='BracketRight')edit(i,i=>i.r=(i.r||0)+(k==='BracketLeft'?-.05:.05))});
 
 /* ---------- sheets ---------- */
-let cur=null;const open=id=>{setOpen(false);if(cur&&cur!==id)$(cur).hidden=true;cur=id;$(id).hidden=false};
+let cur=null;const open=id=>{setClean(false);setOpen(false);if(cur&&cur!==id)$(cur).hidden=true;cur=id;$(id).hidden=false};
 function close(){if(cur)$(cur).hidden=true;cur=null;ed=null}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
 const opts=(box,rows,get,set)=>{box.innerHTML=rows.map(([k,t,o])=>`<h3>${t}</h3><div class="chips pick">${Object.entries(o).map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${get(k)===v}">${l}</button>`).join('')}</div>`).join('');
