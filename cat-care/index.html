@@ -159,7 +159,7 @@ nav a[aria-current]{color:var(--go)}nav a[aria-current] .h{stroke:var(--tint)}na
 #alarm{position:fixed;z-index:9;inset:10px 10px auto;margin:auto;max-width:480px;background:var(--card);color:var(--ink);border-radius:30px;padding:16px;display:grid;gap:14px;box-shadow:0 14px 44px #8f3a2a59;transition:opacity .35s var(--ease-drawer),transform .35s var(--ease-drawer),display .35s allow-discrete}
 #alarm[hidden]{pointer-events:none;opacity:0;transform:translateY(-115%)}
 @starting-style{#alarm:not([hidden]){opacity:0;transform:translateY(-115%)}}
-dialog #alarm{inset:auto 10px calc(14px + env(safe-area-inset-bottom,0px))}dialog #alarm[hidden]{transform:translateY(115%)}@starting-style{dialog #alarm:not([hidden]){transform:translateY(115%)}}
+dialog #alarm{inset:auto 10px calc(104px + env(safe-area-inset-bottom,0px))}dialog #alarm[hidden]{transform:translateY(115%)}@starting-style{dialog #alarm:not([hidden]){transform:translateY(115%)}}
 #alarm .top svg{width:58px;height:58px;border-radius:50%;background:var(--wall);flex:none}
 #alarm .row button{flex:1;padding-inline:8px;white-space:nowrap}
 #toast{position:fixed;z-index:8;inset:auto 12px calc(158px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:calc(100% - 24px);background:var(--ink);color:#fff5ec;border-radius:26px;padding:4px 20px;display:flex;gap:10px;align-items:center;min-height:48px;font-weight:600;transition:opacity .25s ease,transform .25s ease,display .25s allow-discrete}
