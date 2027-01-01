@@ -472,7 +472,8 @@ const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7
 function tellMsg(){const l=fedNow();if(!l)return'';const m=l.meal&&S.meals.find(m=>m.id===l.meal),pool=m?mcats(m):S.cats,w=(l.cats?.length?l.cats.map(catBy).filter(Boolean):pool),n=w.map(c=>c.name),who=n.length>1?n.slice(0,-1).join(' و')+' و'+n.at(-1):n[0]||'القطط',lf=m&&!fed(m)?left(m):[],x=next(),
   did=kindOf(l)==='treat'?(w.length===1?(w[0].sex==='m'?'أخذ':'أخذت'):'أخذوا')+' مكافأة':(w.length===1?(w[0].sex==='m'?'أكل':'أكلت'):'أكلوا')+' '+(l.name||'');
   return`🐾 ${who} ${did} الساعة ${tm(hm(l.at))}.`+(lf.length?`\nباقي ${names(lf.map(c=>c.id))}.`:x&&x.late==null?`\nالوجبة الجاية: ${x.m.name} ${x.tom?'بكرة ':''}${tm(x.m.time)}.`:'')}
-const waUrl=()=>'https://wa.me/?text='+encodeURIComponent(tellMsg());
+// her number lives in the private data (settings/tell), never in this file
+const waUrl=()=>'https://wa.me/'+String(S.tell?.phone||'').replace(/\D/g,'')+'?text='+encodeURIComponent(tellMsg());
 const tellA=(c,t)=>`<a class="${c}" data-a="tell" target="_blank" rel="noopener" href="https://wa.me/">${t}</a>`;
 function stations(){const t=today(),n=nowM(),ex=(logs[t.slice(0,7)]||[]).filter(l=>l.type==='feed'&&l.day===t&&!l.meal);
   const A=[...meals().map(m=>{const l=fed(m),p=!l&&mlogs(m).length,late=!l&&starts(m)&&mins(m.time)<=n,off=!l&&!starts(m);return[mins(m.time),`<button class="stn${l?' ok':late?' lt':''}" data-a="${l?'form':'log'}" ${l?`data-x="entry" data-id="${esc(l.id)}"`:`data-m="${esc(m.id)}"`}><time>${tm(m.time)}</time>${bowl(kindOf(m),l?1:p?.3:0)}<b>${esc(m.name)}</b><em>${l?'أكلوا '+tm(hm(l.at)):p?'باقي '+esc(left(m).length>1?left(m).length+' قطط':left(m)[0]?.name):late?'تنتظر':off?'من بكرة':'جاية'}</em></button>`]}),
@@ -837,7 +838,7 @@ if(hot?.ready)hot.ready(d=>{keep=d?.form||null;back()});else keep=hot?.data?.for
   db=await use('db');if(!db){state='none';clearTimeout(timer);$('net').hidden=true;render();return}
   const on=(n,sort)=>db.collection(n).onSnapshot(q=>{S[n]=rows(q).sort(sort);ok(q,n);render();back()},bad);
   on('cats',(a,b)=>a.made-b.made);on('meals',()=>0);on('health',()=>0);on('weights',()=>0);on('board',()=>0);db.doc('settings/badges').onSnapshot(s=>{S.won=s.exists?s.data():{};render();award()},()=>{});
-  db.doc('settings/care').onSnapshot(s=>{S.care=s.exists?s.data():null;render();alarm()},()=>{});db.doc('settings/food').onSnapshot(s=>{S.food=s.exists?s.data():null;months();render()},bad);months();
+  db.doc('settings/tell').onSnapshot(s=>{S.tell=s.exists?s.data():null},()=>{});db.doc('settings/care').onSnapshot(s=>{S.care=s.exists?s.data():null;render();alarm()},()=>{});db.doc('settings/food').onSnapshot(s=>{S.food=s.exists?s.data():null;months();render()},bad);months();
 })();
 }
 </script>
