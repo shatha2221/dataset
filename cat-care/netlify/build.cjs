@@ -1,0 +1,10 @@
+// Rebuilds site/ from ../index.html and cloud.js: node build.cjs  (site/ is committed, Netlify only serves it)
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+(async()=>{const out=path.join(__dirname,'site'),H=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),L=fs.readFileSync(path.join(__dirname,'cloud.js'),'utf8');fs.mkdirSync(out,{recursive:true});
+// no web manifest: its start address would drop the private key when the page is added to the home screen
+const head='<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n<link rel="icon" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/icon-180.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="أكل قططي">\n<meta name="theme-color" content="#fff5ec">\n';
+let s=H.replace(/<meta name="claude:search"[^>]*>\n?/,'').replace('<style>',()=>head+'<style>\n.guest .tell,.guest #toast a,.guest .share,.lost .mega{display:none}\n');const i=s.indexOf('<script>');if(i<0)throw Error('no script');s=s.slice(0,i)+'<script>\n'+L+'</script>\n'+s.slice(i);fs.writeFileSync(path.join(out,'index.html'),s);
+if(fs.existsSync(path.join(out,'icon-192.png')))return;
+const b=await chromium.launch(),p=await b.newPage();await p.addInitScript('window.__data="demo";'+fs.readFileSync(path.join(__dirname,'../dev/mock.js'),'utf8'));await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.waitForSelector('.masc svg');const svg=await p.$eval('.masc svg',e=>e.outerHTML);
+for(const n of[180,192]){await p.setViewportSize({width:n,height:n});await p.setContent(`<body style="margin:0;height:100vh;background:linear-gradient(#ffd0dd,#ffcfae);display:grid;place-items:end center;overflow:hidden">${svg.replace('<svg',`<svg style="width:84%;margin-bottom:-16%;overflow:visible"`)}`);await p.screenshot({path:path.join(out,`icon-${n}.png`)})}
+await b.close()})()

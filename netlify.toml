@@ -1,0 +1,13 @@
+# Netlify serves the cat app in cat-care; the other folders are not part of the site
+[build]
+  base = "cat-care/netlify"
+  publish = "site"
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
